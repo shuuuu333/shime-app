@@ -14,3 +14,33 @@ ul{padding-left:1.3em}
 a{color:var(--accent)}
 nav{display:flex;gap:18px;font-size:15px;margin-top:10px}
 footer{color:var(--sub);font-size:13px;margin-top:48px}
+
+/* トップ（index.html） */
+header.hero{display:block;text-align:center;padding:56px 0 8px}
+.hero .icon{width:84px;height:84px;border-radius:19px}
+.hero h1{font-size:clamp(26px,6.4vw,38px);line-height:1.35;margin:18px 0 12px;letter-spacing:.01em}
+.lead{color:var(--sub);font-size:16px;margin:0 0 24px}
+.store{display:inline-block;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:700;font-size:17px;padding:14px 28px;border-radius:999px}
+.note{color:var(--sub);font-size:13px;margin:12px 0 0}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px -16px 8px;padding:0 16px 12px}
+.shots figure{flex:0 0 200px;margin:0;scroll-snap-align:center;text-align:center}
+.shots img{width:100%;border-radius:26px;border:1px solid var(--line);display:block}
+.shots figcaption{color:var(--sub);font-size:13px;margin-top:8px}
+section h2{font-size:20px}
+.guides{padding-left:1.2em}
+.cta{text-align:center;margin:44px 0 8px}
+
+/* 読み物（guide/） */
+article h1{font-size:clamp(24px,6vw,32px);line-height:1.4;margin:36px 0 8px}
+article .date{color:var(--sub);font-size:13px;margin:0 0 20px}
+article h2{font-size:19px}
+article table{border-collapse:collapse;width:100%;margin:8px 0 18px;font-size:15px}
+article th,article td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+article td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+article pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.7}
+.app{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:36px 0;display:flex;gap:14px;align-items:center}
+.app img{width:56px;height:56px;border-radius:13px;flex:none}
+.app p{margin:0 0 6px;font-size:15px}
+.crumb{font-size:14px;margin-top:28px}
+article pre{white-space:pre-wrap}
+@media (max-width:520px){.lead br{display:none}}
