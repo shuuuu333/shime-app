@@ -1,0 +1,40 @@
+# 締め台帳のお店のサーバー（Supabase の無料プラン）は、1 週間使われないと止まる。
+# お店でアプリを開かない週があっても止まらないように、毎日 1 回サーバーに軽く問い合わせる。
+# 使う鍵はアプリに入っているのと同じ「公開してよい鍵」（publishable）。中身は RLS で守られていて、この問い合わせでは何も読めない・書けない。
+name: サーバーを止めない
+on:
+  schedule:
+    - cron: "17 18 * * *"   # 毎日 日本時間 3:17
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/keep-server-awake.yml"]
+permissions:
+  actions: write   # 公開リポジトリの定期実行は 60 日動きがないと GitHub に止められるので、毎回つけ直す
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      URL: https://rweiskntrkubkvahooxw.supabase.co
+      KEY: sb_publishable_Lo8NXS0LZC6EdCbI37q-dQ_vk0jieOb
+    steps:
+      - name: サーバーに問い合わせる（データベースまで届く問い合わせと、ログインの窓口）
+        run: |
+          set -u
+          ok=1
+          for path in "/rest/v1/ledger_shops?select=id&limit=1" "/auth/v1/health"; do
+            code=$(curl -s -o /tmp/body -w '%{http_code}' --retry 3 --retry-delay 10 -H "apikey: $KEY" "$URL$path" || echo 000)
+            echo "$path → $code"
+            # 5xx・540（止まっている）・つながらない（000）は失敗。401/403 は届いたうえで断られただけなので成功
+            if [ "$code" = 000 ] || [ "$code" -ge 500 ]; then ok=0; head -c 300 /tmp/body; echo; fi
+          done
+          if [ $ok = 0 ]; then
+            echo "::error::サーバーが答えません。止まっていれば Supabase の画面で Restore を押してください"
+            exit 1
+          fi
+      - name: 定期実行が止められないように、つけ直す
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keep-server-awake.yml/enable" || true
